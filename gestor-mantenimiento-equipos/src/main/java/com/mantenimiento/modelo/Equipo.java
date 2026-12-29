@@ -7,9 +7,9 @@ import java.time.LocalDate;
 @Table(name = "equipo")
 public class Equipo {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Id //Marca como clave primaria
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //delega incremento a MariaDB
+    private Long id; //long para un entero muy grande que nos da MariaDB
 
     @Column(nullable = false, unique = true, length = 50)
     private String codigo;
