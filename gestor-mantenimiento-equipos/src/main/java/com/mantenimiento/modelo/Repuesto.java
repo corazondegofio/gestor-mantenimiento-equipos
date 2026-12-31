@@ -69,4 +69,15 @@ public class Repuesto {
     public void setPrecioUnitario(BigDecimal precioUnitario) {
         this.precioUnitario = precioUnitario;
     }
+
+    @Override
+    public String toString() {
+        return "Repuesto{" +
+                "id=" + id +
+                ", referencia='" + referencia + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", stock=" + stock +
+                ", precioUnitario=" + precioUnitario +
+                '}';
+    }
 }
