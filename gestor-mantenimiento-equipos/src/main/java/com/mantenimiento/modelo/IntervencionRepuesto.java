@@ -8,7 +8,8 @@ import java.math.BigDecimal;
 public class IntervencionRepuesto {
 
     @EmbeddedId
-    private IntervencionRepuestoId id = new IntervencionRepuestoId();
+    private IntervencionRepuestoId id = new IntervencionRepuestoId(); //[ @EmbeddedId ]  ──►  "La PK es este objeto (IntervencionRepuestoId)"
+
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("intervencionId")

@@ -39,6 +39,16 @@ public class EquipoDAO {
         }
         return em.find(Equipo.class, id);
     }
+    public Equipo buscarPorCodigo(String codigo) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("El código no puede estar vacío");
+        }
+        List<Equipo> resultados = em.createQuery(
+                        "SELECT e FROM Equipo e WHERE e.codigo = :codigo", Equipo.class)
+                .setParameter("codigo", codigo)
+                .getResultList();
+        return resultados.isEmpty() ? null : resultados.get(0);
+    }
 
     public List<Equipo> listarTodos() {
         return em.createQuery("SELECT e FROM Equipo e ORDER BY e.id", Equipo.class)
