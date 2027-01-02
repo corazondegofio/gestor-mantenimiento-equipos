@@ -8,8 +8,7 @@ import java.math.BigDecimal;
 public class IntervencionRepuesto {
 
     @EmbeddedId
-    private IntervencionRepuestoId id = new IntervencionRepuestoId(); //[ @EmbeddedId ]  ──►  "La PK es este objeto (IntervencionRepuestoId)"
-
+    private IntervencionRepuestoId id = new IntervencionRepuestoId();
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("intervencionId")
@@ -31,17 +30,25 @@ public class IntervencionRepuesto {
     }
 
     public IntervencionRepuesto(Intervencion intervencion, Repuesto repuesto, Integer cantidad, BigDecimal precioUnitarioAplicado) {
-        this.intervencion = intervencion;
-        this.repuesto = repuesto;
         this.cantidad = cantidad;
         this.precioUnitarioAplicado = precioUnitarioAplicado;
-        if (intervencion != null && repuesto != null) {
-            this.id = new IntervencionRepuestoId(intervencion.getId(), repuesto.getId());
+        setIntervencion(intervencion);
+        setRepuesto(repuesto);
+    }
+
+    private void asegurarId() {
+        if (this.id == null) {
+            this.id = new IntervencionRepuestoId();
         }
     }
 
     public IntervencionRepuestoId getId() {
+        asegurarId();
         return id;
+    }
+
+    public void setId(IntervencionRepuestoId id) {
+        this.id = id;
     }
 
     public Intervencion getIntervencion() {
@@ -50,9 +57,8 @@ public class IntervencionRepuesto {
 
     public void setIntervencion(Intervencion intervencion) {
         this.intervencion = intervencion;
-        if (intervencion != null) {
-            this.id.setIntervencionId(intervencion.getId());
-        }
+        asegurarId();
+        this.id.setIntervencionId(intervencion != null ? intervencion.getId() : null);
     }
 
     public Repuesto getRepuesto() {
@@ -61,9 +67,8 @@ public class IntervencionRepuesto {
 
     public void setRepuesto(Repuesto repuesto) {
         this.repuesto = repuesto;
-        if (repuesto != null) {
-            this.id.setRepuestoId(repuesto.getId());
-        }
+        asegurarId();
+        this.id.setRepuestoId(repuesto != null ? repuesto.getId() : null);
     }
 
     public Integer getCantidad() {
